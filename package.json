@@ -3,10 +3,6 @@
   "version": "4.0.0",
   "description": "Set of methods allowing simplify work with promises in cycle such as: forEach, map, find, filter, reduce, while, transform and their parallel versions forEachParallel, mapParallel, filterParallel, findParallel, transformParallel with limit of concurrency. Besides there are methods for comfortable work with promises or asynchronous operations - all, retry, timeout.",
   "main": "index.js",
-  "scripts": {
-    "test": "npx jest",
-    "typecheck": "tsc --noEmit"
-  },
   "types": "./index.d.ts",
   "keywords": [
     "promise",

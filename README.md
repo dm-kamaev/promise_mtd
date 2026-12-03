@@ -275,5 +275,10 @@ await promiseMtd.setImmediate();
 
 ## Tests
 ```sh
-npm test
+make test
+```
+
+Full check (typecheck, type tests and tests):
+```sh
+make ci
 ```
