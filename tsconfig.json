@@ -1,33 +1,26 @@
 {
   "compilerOptions": {
-    "target": "es2022",
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "lib": [
-      "es2022"
-    ],
-    "types": [
-      "node",
-      // "jest"
-    ],
+    "target": "ES2022",
+    "lib": ["ES2022"],
     "module": "CommonJS",
     "moduleResolution": "Node",
+    "types": ["node"],
     "strict": true,
     "noImplicitAny": false,
     "noImplicitThis": false,
     "strictPropertyInitialization": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "allowJs": true,
+    "checkJs": false,
     "declaration": false,
     "sourceMap": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
   },
   "ts-node": {
     "files": true
   },
   "include": ["index.d.ts"],
-  // "files": [
-  //   "./global.d.ts"
-  // ],
-  "exclude": [
-    "node_modules",
-  ]
+  "exclude": ["node_modules"]
 }

@@ -2,7 +2,7 @@
 
 const promise_mtd = module.exports;
 
-promise_mtd.foreach = promise_mtd.forEach = require('./src/foreach/foreach.js');
+promise_mtd.forEach = require('./src/foreach/foreach.js');
 promise_mtd.forEachParallel = require('./src/foreach/foreach_parallel.js');
 
 promise_mtd.map = require('./src/map/map.js');
@@ -25,6 +25,6 @@ promise_mtd.all = require('./src/all/all.js');
 
 promise_mtd.retry = require('./src/retry/retry.js');
 
-promise_mtd.setImmediate = promise_mtd.set_immediate = require('./src/setImmediate/setImmediate.js');
+promise_mtd.setImmediate = require('./src/setImmediate/setImmediate.js');
 
 promise_mtd.timeout = require('./src/timeout/timeout.js');

@@ -9,10 +9,10 @@
  */
 module.exports = function (data, params, promise_handler) {
   let pool;
-  pool = params.pool;
+  pool = params && params.pool;
 
-  if (!pool) {
-    throw new Error('required pool');
+  if (!Number.isInteger(pool) || pool < 1) {
+    throw new Error('required pool, got: ' + pool);
   }
   const list = new Array(data.length);
   const set_result = (res, i) => {

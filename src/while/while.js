@@ -4,10 +4,10 @@
  */
 module.exports = function () {
   if ((arguments.length === 3 && typeof arguments[arguments.length - 1] === 'object') || (arguments.length === 2 && typeof arguments[arguments.length - 1] === 'function')) {
-    const condition = arguments[0], action = arguments[1], params = arguments[2] || { number: Infinity };
+    const condition = arguments[0], action = arguments[1], params = arguments[2] || {};
     return v1(condition, action, params);
   } else {
-    const action = arguments[0], params = arguments[1] || { number: Infinity };
+    const action = arguments[0], params = arguments[1] || {};
     return v2(action, params);
   }
 };
@@ -20,26 +20,19 @@ module.exports = function () {
  * @return {Promise}
  */
 function v1(condition, action, { limit = Infinity }) {
-  const result = condition();
-
-  let count_iteration = 1;
-
-  if (!result) {
-    return;
-  }
+  let count_iteration = 0;
 
   const next = () => {
-    if (count_iteration > limit) {
+    if (!condition()) {
+      return Promise.resolve();
+    }
+    if (count_iteration >= limit) {
       throw new Error('Too many iterations for. Limit - '+limit);
     }
-    if (!condition()) {
-      return;
-    } else {
-      count_iteration++;
-      return action().then(next);
-    }
+    count_iteration++;
+    return action().then(next);
   };
-  return action().then(next);
+  return next();
 }
 
 
@@ -53,16 +46,15 @@ function v2(action, { limit = Infinity }) {
   let count_iteration = 1;
 
   const next = (res) => {
-    if (count_iteration > limit) {
+    if (!res) {
+      return Promise.resolve();
+    }
+    if (count_iteration >= limit) {
       throw new Error('Too many iterations for. Limit - '+limit);
     }
-    if (res) {
-      count_iteration++;
-      return action().then(next);
-    } else {
-      return;
-    }
+    count_iteration++;
+    return action().then(next);
   };
 
-  return action().then(next);
+  return Promise.resolve().then(action).then(next);
 }

@@ -9,7 +9,7 @@
 import promise_mtd from '../index';
 
 void async function () {
-  await promise_mtd.foreach([1,2,3], async function (el, i) {
+  await promise_mtd.forEach([1,2,3], async function (el, i) {
     console.log(el, i);
   });
 

@@ -18,6 +18,15 @@ describe('forEachParallel', function () {
     expect(result).toEqual([1, 0.5, 3, 6, 7]);
   });
 
+  it('pass correct index to handler', async function () {
+    const seen = [];
+    await forEachParallel(['a', 'b', 'c'], { pool: 1 }, function (el, i) {
+      seen.push([el, i]);
+      return Promise.resolve();
+    });
+    expect(seen).toEqual([['a', 0], ['b', 1], ['c', 2]]);
+  });
+
   it('call without pool', async function () {
 
     await expect(async () => { return await forEachParallel([6, 1, 3, 0.5, 7], function (el) {

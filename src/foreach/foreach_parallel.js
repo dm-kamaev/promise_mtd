@@ -9,16 +9,17 @@
  */
 module.exports = function (data, params, promise_handler) {
   let pool;
-  pool = params.pool;
+  pool = params && params.pool;
 
-  if (!pool) {
-    throw new Error('required pool');
+  if (!Number.isInteger(pool) || pool < 1) {
+    throw new Error('required pool, got: ' + pool);
   }
   var next = () => {
     if (current in data) {
       var d = data[current];
+      var index = current;
       current++;
-      return promise_handler(d, current).then(next);
+      return promise_handler(d, index).then(next);
     } else {
       return;
     }

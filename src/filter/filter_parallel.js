@@ -9,15 +9,15 @@
  */
 module.exports = function (data, params, promise_handler) {
   let pool;
-  pool = params.pool;
+  pool = params && params.pool;
 
-  if (!pool) {
-    throw new Error('required pool');
+  if (!Number.isInteger(pool) || pool < 1) {
+    throw new Error('required pool, got: ' + pool);
   }
-  const list = [];
-  const handler = (res, el) => {
+  const list = new Array(data.length);
+  const handler = (res, el, i) => {
     if (res) {
-      list.push(el);
+      list[i] = el;
     } else {
       return;
     }
@@ -27,7 +27,7 @@ module.exports = function (data, params, promise_handler) {
       const el = data[current];
       let index = current;
       current++;
-      return promise_handler(el, index).then(res => handler(res, el)).then(next);
+      return promise_handler(el, index).then(res => handler(res, el, index)).then(next);
     } else {
       return;
     }
@@ -39,11 +39,21 @@ module.exports = function (data, params, promise_handler) {
     if (i < pool) {
       const el = data[i];
       arr.push(
-        Promise.resolve().then(() => promise_handler(el, i)).then(res => handler(res, el)).then(next)
+        Promise.resolve().then(() => promise_handler(el, i)).then(res => handler(res, el, i)).then(next)
       );
     } else {
       break;
     }
   }
-  return Promise.all(arr).then(() => list);
+  return Promise.all(arr).then(() => {
+    // compact kept values in place: drop holes (filtered out), keep order of input
+    let k = 0;
+    for (let i = 0, l = list.length; i < l; i++) {
+      if (i in list) {
+        list[k++] = list[i];
+      }
+    }
+    list.length = k;
+    return list;
+  });
 };
