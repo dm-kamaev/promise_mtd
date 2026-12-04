@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/dm-kamaev/promise_mtd/actions/workflows/github-actions.yml/badge.svg)](https://github.com/dm-kamaev/promise_mtd/actions) ![Coverage](https://github.com/dm-kamaev/promise_mtd/blob/master/badges/coverage.svg) [![Context7](https://img.shields.io/badge/Docs-Context7-0b2540)](https://context7.com/dm-kamaev/promise_mtd)
 
-Set of methods allowing to simplify work with promises in cycle: `forEach, map, find, filter, reduce, while, transform`. Besides there are methods for comfortable work with promises or asynchronous operations: `all, retry, timeout`. Every cycle method has parallel version with limit of concurrency: `forEachParallel, mapParallel, findParallel, filterParallel, transformParallel`.
+Set of methods allowing to simplify work with promises in cycle: `forEach, map, find, filter, reduce, while, transform`. Besides there are methods for comfortable work with promises or asynchronous operations: `all, retry, timeout`. Every cycle method has parallel version with limit of concurrency: `forEachParallel, mapParallel, findParallel, filterParallel, reduceParallel, transformParallel`.
 The library supports TypeScript.
 
 ## Methods:
@@ -14,6 +14,7 @@ Methods:
   - [map](#map)
   - [mapParallel](#mapparallel)
   - [reduce](#reduce)
+  - [reduceParallel](#reduceparallel)
   - [filter](#filter)
   - [filterParallel](#filterparallel)
   - [find](#find)
@@ -91,6 +92,20 @@ const result = await promiseMtd.reduce([0, 1, 2, 3, 4], async function (previous
   return previousValue + currentValue;
 }, 0);
 console.log(result); // 10
+```
+
+### reduceParallel
+`reduceParallel(Array<any>, { pool: number, combine?: function(acc, partial, index) }, function(el, index): Promise<any>, initialValue)`
+It's version of `reduce` for parallel computation of partial values. Unlike `reduce`, the handler here is the same element-wise function as in `mapParallel`: it is called in parallel with limit of `pool` and returns partial value. Partial values are folded into `initialValue` sequentially in order of input data. Optional parameter `combine` sets function of folding, by default `(acc, partial) => acc + partial`. In other words `reduceParallel(data, params, handler, initialValue)` is equal to `reduce(await mapParallel(data, params, handler), combine, initialValue)`.
+```js
+const result = await promiseMtd.reduceParallel([ 1, 2, 3, 4 ], {
+  pool: 2,
+  combine: (acc, partial) => acc.concat([ partial ]),
+}, async function (el, i) {
+  await promiseMtd.timeout((5 - el) * 100); // inbuilt promisified version for setTimeout
+  return el * 2;
+}, []);
+console.log(result); // [ 2, 4, 6, 8 ]
 ```
 
 ### filter

@@ -17,6 +17,13 @@ declare module 'promise_mtd' {
 
   export function reduce<Result = any, Input = any>(data: Array<Input>, handler: (previousValue: Result, currentValue: Input, index: number, array: Array<Input>) => Promise<Result>, initialValue: Result): Promise<Result>;
 
+  export function reduceParallel<Result = any, Input = any>(
+    data: Array<Input>,
+    params: { pool: number, combine?: (acc: Result, partial: any, index: number) => Result },
+    handler: (el: Input, index: number) => Promise<any>,
+    initialValue: Result
+  ): Promise<Result>;
+
   export function transform<Result = any, Input = any>(data: Array<Input>, handler: (el: Input, index: number) => Promise<Result> | null | undefined): Promise<Array<NonNullable<Result>>>;
   export function transformParallel<Result = any, Input = any>(data: Array<Input>, params: { pool: number }, handler: (el: Input, index: number) => Promise<Result> | null | undefined): Promise<Array<NonNullable<Result>>>;
 
@@ -43,6 +50,7 @@ declare module 'promise_mtd' {
     map: typeof map;
     mapParallel: typeof mapParallel;
     reduce: typeof reduce;
+    reduceParallel: typeof reduceParallel;
     transform: typeof transform;
     transformParallel: typeof transformParallel;
     filter: typeof filter;

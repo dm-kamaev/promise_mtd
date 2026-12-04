@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "promise_mtd",
-  "description": "Set of methods to simplify work with promises in cycles (forEach, map, find, filter, reduce, while, transform) with parallel versions limited by pool size (forEachParallel, mapParallel, filterParallel, findParallel, transformParallel), plus helpers for asynchronous operations: all, retry, timeout, setImmediate. Zero dependencies, TypeScript support.",
+  "description": "Set of methods to simplify work with promises in cycles (forEach, map, find, filter, reduce, while, transform) with parallel versions limited by pool size (forEachParallel, mapParallel, filterParallel, findParallel, reduceParallel, transformParallel), plus helpers for asynchronous operations: all, retry, timeout, setImmediate. Zero dependencies, TypeScript support.",
   "excludeFolders": [".github", "coverage", "badges", "example"],
   "rules": [
     "while_ is exported as while_ because while is a reserved word in JavaScript",

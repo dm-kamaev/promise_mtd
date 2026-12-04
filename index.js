@@ -15,6 +15,7 @@ promise_mtd.find = require('./src/find/find.js');
 promise_mtd.findParallel = require('./src/find/find_parallel.js');
 
 promise_mtd.reduce = require('./src/reduce/reduce.js');
+promise_mtd.reduceParallel = require('./src/reduce/reduce_parallel.js');
 
 promise_mtd.transform = require('./src/transform/transform.js');
 promise_mtd.transformParallel = require('./src/transform/transform_parallel.js');

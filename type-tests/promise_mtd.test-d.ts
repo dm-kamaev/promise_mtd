@@ -4,7 +4,7 @@
 // fail the build. Run: make test_types
 
 import promise_mtd, {
-  forEach, forEachParallel, map, mapParallel, reduce,
+  forEach, forEachParallel, map, mapParallel, reduce, reduceParallel,
   transform, transformParallel, filter, filterParallel, find, findParallel,
   while_, retry, all, timeout, setImmediate,
 } from 'promise_mtd';
@@ -75,6 +75,13 @@ async function positive(): Promise<void> {
   // ===== parallel methods =====
   const mp = await mapParallel([1], { pool: 2 }, async (el): Promise<string> => String(el));
   type _mapPar = Expect<Equal<typeof mp, string[]>>;
+  const rp = await reduceParallel([1], { pool: 2 }, async (el): Promise<number> => el, 0);
+  type _reducePar = Expect<Equal<typeof rp, number>>;
+  const rpc = await reduceParallel([1], {
+    pool: 2,
+    combine: (acc, partial): string[] => acc.concat([String(partial)]),
+  }, async (el): Promise<number> => el, [] as string[]);
+  type _reduceParCombine = Expect<Equal<typeof rpc, string[]>>;
   const fe = forEach([1], async (el): Promise<void> => void el);
   type _forEach = Expect<Equal<typeof fe, Promise<void>>>;
   const fep = forEachParallel([1], { pool: 2 }, async (el): Promise<void> => void el);
@@ -100,7 +107,7 @@ async function positive(): Promise<void> {
       keyof typeof promise_mtd,
       | 'forEach' | 'forEachParallel'
       | 'map' | 'mapParallel'
-      | 'reduce'
+      | 'reduce' | 'reduceParallel'
       | 'transform' | 'transformParallel'
       | 'filter' | 'filterParallel'
       | 'find' | 'findParallel'
