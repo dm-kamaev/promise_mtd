@@ -15,14 +15,14 @@ module.exports = function (data, params, promise_handler) {
     throw new Error('required pool, got: ' + pool);
   }
 
-  let result = undefined;
+  let bestIndex = -1;
   let stop = false;
-  const handler = (res, el) => {
-    if (!stop && res) {
+  const handler = (res, index) => {
+    if (res && (bestIndex === -1 || index < bestIndex)) {
+      bestIndex = index;
       stop = true;
-      result = el;
     }
-  }
+  };
 
   const next = () => {
     if (stop) {
@@ -31,7 +31,7 @@ module.exports = function (data, params, promise_handler) {
       const el = data[current];
       let index = current;
       current++;
-      return promise_handler(el, index).then(res => handler(res, el)).then(next);
+      return promise_handler(el, index).then(res => handler(res, index)).then(next);
     } else {
       return;
     }
@@ -43,12 +43,12 @@ module.exports = function (data, params, promise_handler) {
   for (let i = 0, l = data.length; i < l; i++) {
     if (i < pool) {
       arr.push(
-        Promise.resolve().then(() => promise_handler(data[i], i)).then(res => handler(res, data[i])).then(next)
+        Promise.resolve().then(() => promise_handler(data[i], i)).then(res => handler(res, i)).then(next)
       );
     } else {
       break;
     }
   }
 
-  return Promise.all(arr).then(() => result)
+  return Promise.all(arr).then(() => bestIndex === -1 ? undefined : data[bestIndex]);
 };

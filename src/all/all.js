@@ -14,7 +14,7 @@ module.exports = function (data) {
   var keys = Object.keys(data);
   var values = keys.map(k => data[k]);
 
-  var res = {};
+  var res = Object.create(null);
   return Promise.all(values).then(list => {
     list.forEach((el, i) => res[keys[i]] = el);
     return res;

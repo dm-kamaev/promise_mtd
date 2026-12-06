@@ -38,6 +38,15 @@ describe('findParallel', function () {
   });
 
 
+  it('returns the smallest matching index even if it resolves later', async function () {
+    const result = await findParallel([10, 20, 30], { pool: 3 }, function (el) {
+      return new Promise((resolve) => {
+        setTimeout(() => resolve(el === 10 || el === 20), el === 10 ? 50 : 1);
+      });
+    });
+    expect(result).toEqual(10);
+  });
+
   it('find undefined', async function () {
     const result = await findParallel([0, 1, 2, 3, 4], { pool: 2 }, function (el) {
       return new Promise((resolve) => {

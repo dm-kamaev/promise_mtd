@@ -32,7 +32,7 @@ function v1(condition, action, { limit = Infinity }) {
     count_iteration++;
     return action().then(next);
   };
-  return next();
+  return Promise.resolve().then(next);
 }
 
 
