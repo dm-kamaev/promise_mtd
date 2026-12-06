@@ -21,7 +21,7 @@ module.exports = function (data, params, promise_handler, initialValue) {
     list[i] = res;
   };
   const next = () => {
-    if (current in data) {
+    if (current < data.length) {
       var d = data[current];
       let index = current;
       current++;

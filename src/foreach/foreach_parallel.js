@@ -15,7 +15,7 @@ module.exports = function (data, params, promise_handler) {
     throw new Error('required pool, got: ' + pool);
   }
   var next = () => {
-    if (current in data) {
+    if (current < data.length) {
       var d = data[current];
       var index = current;
       current++;
