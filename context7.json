@@ -1,13 +1,13 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "promise_mtd",
-  "description": "Set of methods to simplify work with promises in cycles (forEach, map, find, filter, reduce, while, transform) with parallel versions limited by pool size (forEachParallel, mapParallel, filterParallel, findParallel, reduceParallel, transformParallel), plus helpers for asynchronous operations: all, retry, timeout, setImmediate. Zero dependencies, TypeScript support.",
+  "description": "Set of methods to simplify work with promises in cycles (forEach, map, find, filter, reduce, while_, transform) with parallel versions limited by pool size (forEachParallel, mapParallel, filterParallel, findParallel, reduceParallel, transformParallel), plus helpers for asynchronous operations: all, retry, timeout, setImmediate. Zero dependencies, TypeScript support.",
   "excludeFolders": [".github", "coverage", "badges", "example"],
   "rules": [
     "while_ is exported as while_ because while is a reserved word in JavaScript",
     "Parallel methods take { pool: number } as the second argument and limit concurrency to at most pool promises at once",
-    "Parallel methods preserve order of input data in results (except forEachParallel and findParallel)",
-    "retry settings use key attempt (legacy alias attemp is also supported)",
-    "Library has no runtime dependencies and works with CommonJS and ES modules"
+    "Parallel methods preserve order of input data in results (mapParallel, filterParallel, transformParallel, reduceParallel); forEachParallel resolves void; findParallel returns the first match in input order (smallest matching index), not the first to resolve",
+    "retry settings use key attempt (default 2); the legacy alias attemp is not supported",
+    "Library has no runtime dependencies; implementation is CommonJS (index.d.ts uses export =), consumable via require() or ESM default import"
   ]
 }

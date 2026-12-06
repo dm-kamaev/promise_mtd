@@ -1,6 +1,6 @@
 # promise_mtd
 
-[![Build](https://github.com/dm-kamaev/promise_mtd/actions/workflows/github-actions.yml/badge.svg)](https://github.com/dm-kamaev/promise_mtd/actions) ![Coverage](https://github.com/dm-kamaev/promise_mtd/blob/master/badges/coverage.svg) [![Context7](https://img.shields.io/badge/Docs-Context7-0b2540)](https://context7.com/dm-kamaev/promise_mtd)
+[![npm version](https://img.shields.io/npm/v/promise_mtd.svg)](https://www.npmjs.com/package/promise_mtd) [![Build](https://github.com/dm-kamaev/promise_mtd/actions/workflows/github-actions.yml/badge.svg)](https://github.com/dm-kamaev/promise_mtd/actions) ![Coverage](https://github.com/dm-kamaev/promise_mtd/blob/master/badges/coverage.svg) [![Context7](https://img.shields.io/badge/Docs-Context7-0b2540)](https://context7.com/dm-kamaev/promise_mtd)
 
 Set of methods allowing to simplify work with promises in cycle: `forEach, map, find, filter, reduce, while, transform`. Besides there are methods for comfortable work with promises or asynchronous operations: `all, retry, timeout`. Every cycle method has parallel version with limit of concurrency: `forEachParallel, mapParallel, findParallel, filterParallel, reduceParallel, transformParallel`.
 The library supports TypeScript.
