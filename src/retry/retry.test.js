@@ -25,21 +25,6 @@ describe('timeout', function () {
     expect(counter).toBe(3);
   });
 
-  it('call with tries (legacy key attemp)', async function () {
-    let counter = 0;
-    function main() {
-      return new Promise((resolve, reject) => {
-        if (++counter < 3) {
-          return reject(new Error('STOP'));
-        }
-        resolve();
-      }).then(() => timeout(100));
-    }
-    const fn = retry(main, { attemp: 3 });
-    await fn();
-    expect(counter).toBe(3);
-  });
-
   it('call without settings', async function () {
     let counter = 0;
     function main() {
@@ -53,6 +38,17 @@ describe('timeout', function () {
     const fn = retry(main);
     await fn();
     expect(counter).toBe(2);
+  });
+
+  it('pass this to wrapped function', async function () {
+    const obj = {
+      x: 42,
+      method() {
+        return Promise.resolve(this.x);
+      },
+    };
+    obj.method = retry(obj.method, { attempt: 3 });
+    expect(await obj.method()).toBe(42);
   });
 
   it('attempt budget is not shared between calls', async function () {

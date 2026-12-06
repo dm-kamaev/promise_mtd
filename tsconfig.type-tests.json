@@ -4,7 +4,11 @@
     "strict": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
-    "noEmit": true
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "promise_mtd": ["./index.d.ts"]
+    }
   },
   "include": ["index.d.ts", "type-tests"]
 }

@@ -5,7 +5,7 @@
  * @param  {Array<any>} data
  * @param  {{ pool: number }} params
  * @param  {function(el, i): Promise } promise_handler]
- * @return {Promise}
+ * @return {Promise<void>}
  */
 module.exports = function (data, params, promise_handler) {
   let pool;
@@ -36,7 +36,7 @@ module.exports = function (data, params, promise_handler) {
       break;
     }
   }
-  return Promise.all(arr);
+  return Promise.all(arr).then(() => undefined);
 };
 
 

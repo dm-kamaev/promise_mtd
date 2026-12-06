@@ -18,6 +18,13 @@ describe('forEachParallel', function () {
     expect(result).toEqual([1, 0.5, 3, 6, 7]);
   });
 
+  it('resolves void even if handler returns value', async function () {
+    const result = await forEachParallel([1, 2, 3], { pool: 2 }, function (el) {
+      return Promise.resolve(el * 10);
+    });
+    expect(result).toBeUndefined();
+  });
+
   it('pass correct index to handler', async function () {
     const seen = [];
     await forEachParallel(['a', 'b', 'c'], { pool: 1 }, function (el, i) {

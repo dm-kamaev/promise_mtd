@@ -26,6 +26,8 @@ async function positive(): Promise<void> {
   // ===== reduce =====
   const sum = await reduce([1, 2], async (acc, cur, idx, arr): Promise<number> => acc + cur, 0);
   type _reduce = Expect<Equal<typeof sum, number>>;
+  const noInit = await reduce([1, 2], async (acc: number, cur: number): Promise<number> => acc + cur);
+  type _reduceNoInit = Expect<Equal<typeof noInit, number>>;
   const joined = await reduce([1, 2], async (acc, cur): Promise<string> => acc + String(cur), '');
   type _reduce2 = Expect<Equal<typeof joined, string>>;
   await reduce([1, 2], async (acc, cur, idx, arr) => {
@@ -46,6 +48,8 @@ async function positive(): Promise<void> {
   // ===== filter =====
   const kept = await filter([1, 2], async (el): Promise<boolean> => el > 1);
   type _filter = Expect<Equal<typeof kept, number[]>>;
+  const truthy = await filter([1, 2], async (el): Promise<number> => el);
+  type _filterTruthy = Expect<Equal<typeof truthy, number[]>>;
 
   // ===== while_ =====
   const w1 = while_(() => true, async () => {}, { limit: 2 });
@@ -62,7 +66,6 @@ async function positive(): Promise<void> {
   const r = retried(1);
   type _retry = Expect<Equal<typeof r, Promise<number>>>;
   type _retryArgs = Expect<Equal<Parameters<typeof retried>, [number]>>;
-  retry(async (a: number): Promise<number> => a, { attemp: 3 });
 
   // ===== all =====
   const obj = await all({ a: Promise.resolve(1), b: 'x', c: Promise.resolve(true) });
@@ -141,6 +144,8 @@ async function negative(): Promise<void> {
   while_(async () => true, async () => {});
   // @ts-expect-error limit must be a number
   while_(() => true, async () => {}, { limit: '2' });
+  // @ts-expect-error handler of the first overload must return a Promise
+  while_(() => true, () => {});
 
   // ===== retry =====
   const retried = retry(async (a: number): Promise<number> => a);
@@ -148,6 +153,8 @@ async function negative(): Promise<void> {
   retried('x');
   // @ts-expect-error fn must return a Promise
   retry(() => 1);
+  // @ts-expect-error legacy key attemp is not supported, use attempt
+  retry(async (a: number): Promise<number> => a, { attemp: 3 });
 
   // ===== reduce =====
   // @ts-expect-error initialValue must match the handler's accumulator type

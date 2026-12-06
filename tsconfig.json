@@ -21,6 +21,6 @@
   "ts-node": {
     "files": true
   },
-  "include": ["index.d.ts"],
+  "include": ["index.d.ts", "example"],
   "exclude": ["node_modules"]
 }

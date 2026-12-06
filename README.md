@@ -84,8 +84,8 @@ console.log(result); // [ 600, 400, 200 ]
 ```
 
 ### reduce
-`reduce(Array, function(previousValue, currentValue, index, array): Promise)`
-It's analog of standard method `reduce` of array, but for asynchronous sequent actions based on promises.
+`reduce(Array<any>, function(previousValue, currentValue, index, array): Promise<any>, initialValue?: any)`
+It's analog of standard method `reduce` of array, but for asynchronous sequent actions based on promises. If `initialValue` is not passed then first element of array is used as initial value and iteration starts from second element (like `Array.prototype.reduce`).
 ```js
 const result = await promiseMtd.reduce([0, 1, 2, 3, 4], async function (previousValue, currentValue, index, array) {
   await promiseMtd.timeout(currentValue * 1000); // inbuilt promisified version for setTimeout
@@ -109,8 +109,8 @@ console.log(result); // [ 2, 4, 6, 8 ]
 ```
 
 ### filter
-`filter(Array<any>, function(el, index): Promise<Boolean>): Promise<Array<any>>`
-It's analog of standard method `filter` of array, but for asynchronous sequent actions based on promises.
+`filter(Array<any>, function(el, index): Promise<any>): Promise<Array<any>>`
+It's analog of standard method `filter` of array, but for asynchronous sequent actions based on promises. Result of handler is checked for truthiness (like `Array.prototype.filter`).
 ```js
 const result = await promiseMtd.filter([ 1, 2, 3, 4 ], async function(el, i) {
   await promiseMtd.timeout(el * 1000); // inbuilt promisified version for setTimeout
@@ -120,7 +120,7 @@ console.log(result); // [ 2, 4 ]
 ```
 
 ### filterParallel
-`filterParallel(Array, { pool: number }, function(el, index): Promise<Boolean>): Promise<Array<any>>`
+`filterParallel(Array<any>, { pool: number }, function(el, index): Promise<any>): Promise<Array<any>>`
 It's the same method as `filter`, but actions are executed in parallel. The `pool` is the maximum number of promises executed in parallel. In other words, number of promises which may be executed simultaneously is equal or less than value of `pool`. Results keep order of input data.
 ```js
 const result = await promiseMtd.filterParallel([ 1, 2, 3, 4 ], { pool: 2 }, async function(el, i) {
@@ -131,8 +131,8 @@ console.log(result); // [ 2, 4 ]
 ```
 
 ### find
-`find(Array, function(el, index): Promise): any`
-It's analog of standard method `find` of array, but for asynchronous sequent actions based on promises.
+`find(Array<any>, function(el, index): Promise<any>): Promise<any | undefined>`
+It's analog of standard method `find` of array, but for asynchronous sequent actions based on promises. Result of handler is checked for truthiness (like `Array.prototype.find`).
 ```js
 const result = await promiseMtd.find([0, 1, 2, 3, 4], async function (el, i) {
   await promiseMtd.timeout(el * 1000); // inbuilt promisified version for setTimeout
@@ -142,7 +142,7 @@ console.log(result); // 2
 ```
 
 ### findParallel
-`findParallel(Array, { pool: number }, function(el, index): Promise): any`
+`findParallel(Array<any>, { pool: number }, function(el, index): Promise<any>): Promise<any | undefined>`
 It's the same method as `find`, but actions are executed in parallel. The `pool` is the maximum number of promises executed in parallel. In other words, number of promises which may be executed simultaneously is equal or less than value of `pool`.
 ```js
 const result = await promiseMtd.findParallel([0, 1, 2, 3, 4], { pool: 2 }, async function (el, i) {
@@ -238,7 +238,7 @@ console.log(await promiseMtd.all([ t1, t2 ]));
 ### retry
 `retry(fn: Function, { attempt: number, delay?: { ms: number }, ifError: Error }): Function`
 This method allows to create wrapper for asynchronous function which repeats calling if the function returns an error.
-* `attempt`is parameter which sets number of attempts for executing. Key `attemp` is supported as legacy alias of `attempt`.
+* `attempt`is parameter which sets number of attempts for executing.
 * `delay.ms` is parameter which sets number of milliseconds for delaying between attempts.
 * `ifError`  is parameter which sets class of errors because of which function must be called repeatedly. In other words, if your function throw error which is not instance of `ifError` then it will throw error immediately.
 ```js

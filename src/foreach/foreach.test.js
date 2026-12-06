@@ -17,4 +17,11 @@ describe('forEach', function () {
     expect(output).toEqual(input);
   });
 
+  it('resolves void even if handler returns value', async function () {
+    const result = await forEach([1, 2, 3], function (el) {
+      return Promise.resolve(el * 10);
+    });
+    expect(result).toBeUndefined();
+  });
+
 });
