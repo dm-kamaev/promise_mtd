@@ -12,7 +12,8 @@ declare function forEachParallel<Input = any>(data: Array<Input>, params: { pool
 declare function map<Result = any, Input = any>(data: Array<Input>, handler: (el: Input, index: number) => Promise<Result>): Promise<Array<Result>>;
 declare function mapParallel<Result = any, Input = any>(data: Array<Input>, params: { pool: number }, handler: (el: Input, index: number) => Promise<Result>): Promise<Array<Result>>;
 
-declare function reduce<Result = any, Input = any>(data: Array<Input>, handler: (previousValue: Result, currentValue: Input, index: number, array: Array<Input>) => Promise<Result>, initialValue?: Result): Promise<Result>;
+declare function reduce<Input = any>(data: Array<Input>, handler: (previousValue: Input, currentValue: Input, index: number, array: Array<Input>) => Promise<Input>): Promise<Input>;
+declare function reduce<Result = any, Input = any>(data: Array<Input>, handler: (previousValue: Result, currentValue: Input, index: number, array: Array<Input>) => Promise<Result>, initialValue: Result): Promise<Result>;
 
 declare function reduceParallel<Result = any, Input = any>(
   data: Array<Input>,
@@ -36,7 +37,6 @@ declare function while_(handler: () => Promise<boolean> | boolean, params?: { li
 declare function retry<T extends (...args: any) => Promise<any>, E extends { new(...arg: any): any }>(fn: T, settings?: { attempt?: number, delay?: { ms: number }, ifError?: E }): (...argv: Parameters<T>) => Promise<Unwrap<ReturnType<T>>>;
 
 declare function all<T>(list: T): Promise<UnwrapListOrObject<T>>;
-declare function all<T extends Object>(list: T): Promise<UnwrapListOrObject<T>>;
 
 declare function timeout(ms: number): Promise<void>;
 declare function setImmediate(): Promise<void>;

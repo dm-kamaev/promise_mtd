@@ -159,6 +159,8 @@ async function negative(): Promise<void> {
   // ===== reduce =====
   // @ts-expect-error initialValue must match the handler's accumulator type
   reduce([1, 2], async (acc: number, cur: number): Promise<number> => acc + cur, 'str');
+  // @ts-expect-error without initialValue the accumulator is the element type
+  reduce(['a'], async (acc: number, cur: string): Promise<number> => acc + cur.length);
 
   // ===== timeout =====
   // @ts-expect-error ms must be a number
